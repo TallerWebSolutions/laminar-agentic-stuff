@@ -20,7 +20,7 @@ A specific request is its own confirmation: when the user names the demand and t
 
 1. `get_work_item` → `get_work_item_anchored_context` → `research_product_context` (mode `standard`, `focus: { workItemQuery: customId }`).
 2. Summarise the problem, acceptance criteria, decisions and what the anchored context says is done and left.
-3. Offer, as proposals: assigning the user (`list_team_members` → `assign_work_item`) and moving it to the doing status (`get_valid_transitions` → `transition_work_item` to a `touch` status). A transition ends active attributions, so assign after transitioning.
+3. Offer, as proposals: assigning the user (`list_team_members` → `assign_work_item`) and moving it to the doing status (`get_valid_transitions` → `transition_work_item` to the next `touch` status after the current one, not the group's first). A transition ends active attributions, so assign after transitioning.
 
 ## Record the handoff
 
@@ -30,7 +30,7 @@ A specific request is its own confirmation: when the user names the demand and t
 
 1. **Anchored context**: if everything was done, mark every `stateItem` done and every scenario `covered`, clear `openQuestions`, keep `scope`, and put it as above.
 2. **Description**: when acceptance criteria changed during the work, `get_work_item` (`descriptionFormat: "json"`) → merge the new scenarios into the TipTap JSON → `update_work_item`, following [references/demand-templates.md](references/demand-templates.md). QA reads the description; the next developer reads the anchored context.
-3. **Final Done**: `get_valid_transitions` → `transition_work_item`, one hop at a time, until a status of type `final` named "Done" is reachable. Workflows gate it behind intermediate queue and touch statuses. When the user asked to close the demand, that request covers the walk; otherwise ask before moving it to Done.
+3. **Status**: ask whether it goes to the next status in order or straight to the final Done (`get_valid_transitions` returns the whole group; the workflow is advisory). Never walk the intermediate statuses one by one: that records lead time nobody spent. When the user already named the target ("close TAL-123 straight to Done"), move it without asking.
 
 ## Release conventions
 
@@ -44,7 +44,7 @@ The current or active release ("release atual", "current release") is the first 
 | Assigned or moved a demand the user only asked to read | Those are proposals; ask first |
 | Anchored context lost sections after a put | The put replaces the document; resend every section, `scope` included |
 | `ANCHORED_CONTEXT_VERSION_CONFLICT` | Read again, merge, retry with the new `expectedVersion` |
-| Final "Done" not in `get_valid_transitions` | Advance one hop at a time until a `final` status is reachable |
+| Walked a demand through every status to reach Done | Ask "next status or final Done?" and transition once |
 | New scenarios only in the anchored context | Also merge them into the description with `update_work_item` |
 | `get_valid_transitions` called with a customId | Read the `workItemId` with `get_work_item` first |
 | Followed this file for slicing, creating demands, research, uploads or hours | Use the MCP's `load_skill` for those |
