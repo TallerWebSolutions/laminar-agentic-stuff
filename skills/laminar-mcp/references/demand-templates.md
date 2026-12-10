@@ -6,7 +6,7 @@ The default template for a work item's title and description, the same the MCP's
 
 Pattern: **Who + Where/When + What (+ Why)**
 
-- **Who** (required): the persona, the actor of the target story map step. Reuse existing persona names. Never "System" or a tool name.
+- **Who** (required): the persona who does the What, taken from the conversation and the problem. Reuse existing persona names. Never "System" or a tool name. Write the title after the description.
 - **Where/When** (required): the screen, moment or routine in the user's words.
 - **What** (required): the expected behaviour, in the present tense.
 - **Why** (optional): only when the title means little without it.
