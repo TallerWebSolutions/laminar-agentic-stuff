@@ -29,7 +29,7 @@ A specific request is its own confirmation: when the user names the demand and t
 ## Close a demand after ship
 
 1. **Anchored context**: if everything was done, mark every `stateItem` done and every scenario `covered`, clear `openQuestions`, keep `scope`, and put it as above.
-2. **Description**: when acceptance criteria changed during the work, `get_work_item` (`descriptionFormat: "json"`) → merge the new scenarios into the TipTap JSON → `update_work_item`, following [references/demand-templates.md](references/demand-templates.md). QA reads the description; the next developer reads the anchored context.
+2. **Description**: when the scope changed during the work, `get_work_item` (`descriptionFormat: "json"`) → update In scope, Decisions, Out of scope and Open questions (an answered question moves to Decisions), and merge new scenarios into Acceptance criteria when the demand has them → `update_work_item`. The template is the MCP's `demand-writing` skill (`load_skill`), also in [references/demand-templates.md](references/demand-templates.md). QA reads the description; the next developer reads the anchored context.
 3. **Status**: ask whether it goes to the next status in order or straight to the final Done (`get_valid_transitions` returns the whole group; the workflow is advisory). Never walk the intermediate statuses one by one: that records lead time nobody spent. When the user already named the target ("close TAL-123 straight to Done"), move it without asking.
 
 ## Release conventions
@@ -45,6 +45,6 @@ The current or active release ("release atual", "current release") is the first 
 | Anchored context lost sections after a put | The put replaces the document; resend every section, `scope` included |
 | `ANCHORED_CONTEXT_VERSION_CONFLICT` | Read again, merge, retry with the new `expectedVersion` |
 | Walked a demand through every status to reach Done | Ask "next status or final Done?" and transition once |
-| New scenarios only in the anchored context | Also merge them into the description with `update_work_item` |
+| Scope or scenarios changed only in the anchored context | Also update the description with `update_work_item` |
 | `get_valid_transitions` called with a customId | Read the `workItemId` with `get_work_item` first |
 | Followed this file for slicing, creating demands, research, uploads or hours | Use the MCP's `load_skill` for those |
