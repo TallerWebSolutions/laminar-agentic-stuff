@@ -10,7 +10,7 @@ The Laminar MCP now serves its own skills: its server instructions and `load_ski
 ## Scope and IDs
 
 - `get_current_context` → `list_clients` / `list_products` → `set_context` (clientId, then productId) when a tool asks for a client or product. Boards need neither: `list_boards` → `list_board_work_items`.
-- `query` / `workItemQuery` take a `customId` (`TAL-123`) or the internal `workItemId`. `get_valid_transitions`, `update_work_item`, `add_blocker` and `move_work_item_to_step` need the internal `workItemId`, read it with `get_work_item` first. Never pass free text to `get_work_item`; find the `customId` with `search_work_items` or `list_work_items`.
+- `query` / `workItemQuery` take a `customId` (`TAL-123`) or the internal `workItemId`. `get_valid_transitions`, `update_work_item`, `add_blocker` and `move_work_item_to_step` need the internal `workItemId`, read it with `get_work_item` first. Send the `descriptionVersion` you read; on `DESCRIPTION_VERSION_CONFLICT`, read again and retry. Never pass free text to `get_work_item`; find the `customId` with `search_work_items` or `list_work_items`.
 
 ## Confirmation
 
@@ -29,7 +29,7 @@ A specific request is its own confirmation: when the user names the demand and t
 ## Close a demand after ship
 
 1. **Anchored context**: if everything was done, mark every `stateItem` done and every scenario `covered`, clear `openQuestions`, keep `scope`, and put it as above.
-2. **Description**: when the scope changed during the work, `get_work_item` (`descriptionFormat: "json"`) → update In scope, Decisions, Out of scope and Open questions (an answered question moves to Decisions), and merge new scenarios into Acceptance criteria when the demand has them → `update_work_item`. The template is the MCP's `demand-writing` skill (`load_skill`), also in [references/demand-templates.md](references/demand-templates.md). QA reads the description; the next developer reads the anchored context.
+2. **Description**: when the scope changed during the work, `get_work_item` (`descriptionFormat: "json"`) → update In scope, Decisions, Out of scope and Open questions (an answered question moves to Decisions), and merge new scenarios into Acceptance criteria when the demand has them → `update_work_item`. Send the `descriptionVersion` you read; on `DESCRIPTION_VERSION_CONFLICT`, read again and retry. The template is the MCP's `demand-writing` skill (`load_skill`), also in [references/demand-templates.md](references/demand-templates.md). QA reads the description; the next developer reads the anchored context.
 3. **Status**: ask whether it goes to the next status in order or straight to the final Done (`get_valid_transitions` returns the whole group; the workflow is advisory). Never walk the intermediate statuses one by one: that records lead time nobody spent. When the user already named the target ("close TAL-123 straight to Done"), move it without asking.
 
 ## Release conventions
