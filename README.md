@@ -2,6 +2,10 @@
 
 This repository holds reusable **agent skills**, **plugins**, and related playbooks for AI-assisted work around **Laminar**: a platform for managing demands with kanban boards, story maps, and the broader context of digital products under development.
 
+## The `laminar-mcp` skill is no longer needed
+
+The Laminar MCP now serves its own skills through its `load_skill` tool, so an agent connected to it follows the current workflows without installing anything. `skills/laminar-mcp` keeps only a short `SKILL.md` for existing installs; you can uninstall it.
+
 ## What's inside
 
 - **`skills/`** — Cursor-style skills (`SKILL.md` entrypoints, optional `references/`).
